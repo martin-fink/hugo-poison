@@ -4,14 +4,6 @@
       (resources.Get "js/mobile_nav.js")
       (resources.Get "js/tabs.js") }}
 
-{{/* Locally hosted code for KaTeX */}}
-{{ $js = $js | append
-      (resources.Get "js/lib/katex.js")
-      (resources.Get "js/lib/auto-render.js") }}
-
-{{/* Personal/custom scripts for KaTeX */}}
-{{ $js = $js | append (resources.Get "js/katex.js") }}
-
 {{/* Personal/custom scripts for table of contents */}}
 {{ if not .Site.Params.hideToc }}
     {{ $js = $js | append (resources.Get "js/toc.js") }}
@@ -22,8 +14,18 @@
 
 {{ $js_bundle := $js | resources.Concat "js/bundle.js" | minify | fingerprint }}
 
-<script defer language="javascript" type="text/javascript" src="{{ $js_bundle.RelPermalink }}"></script>
+<script defer src="{{ $js_bundle.RelPermalink }}"></script>
 
+{{/* KaTeX: only on pages that opt in with `math: true` in front matter
+     (or site-wide with params.math = true). Served from static/katex so
+     its stylesheet's relative font URLs resolve to /katex/fonts/. */}}
+{{ if or .Params.math .Site.Params.math }}
+    {{ $katex_init := resources.Get "js/katex.js" | minify | fingerprint }}
+    <link rel="stylesheet" href="/katex/katex.min.css">
+    <script defer src="/katex/katex.min.js"></script>
+    <script defer src="/katex/contrib/auto-render.min.js"></script>
+    <script defer src="{{ $katex_init.RelPermalink }}"></script>
+{{ end }}
 
 {{ if .Site.Params.plausible }}
 <script defer data-domain="{{ .Site.Params.plausible_domain }}" src="{{ .Site.Params.plausible_script }}"></script>

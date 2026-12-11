@@ -1,12 +1,12 @@
 <div class="sidebar-about">
-    <h1 class="brand">
+    <div class="brand">
         {{ if .Site.Params.remote_brand_image }}
             <a href="{{ .Site.BaseURL }}">
-                <img src="{{ .Site.Params.remote_brand_image }}" alt="brand image">
+                <img src="{{ .Site.Params.remote_brand_image }}" alt="{{ .Site.Params.brand | default .Site.Title }}">
             </a>
         {{ else if .Site.Params.brand_image }}
             <a href="{{ .Site.BaseURL }}">
-                <img src="{{ .Site.Params.brand_image }}" alt="brand image">
+                <img src="{{ .Site.Params.brand_image }}" alt="{{ .Site.Params.brand | default .Site.Title }}">
             </a>
         {{ end }}
         {{ if .Site.Params.brand }}
@@ -14,7 +14,7 @@
                 <h1>{{ .Site.Params.brand }}</h1>
             </a>
         {{ end }}
-    </h1>
+    </div>
     <p class="lead">
     {{ with .Site.Params.description }}{{. | safeHTML}}{{end}}
     </p>

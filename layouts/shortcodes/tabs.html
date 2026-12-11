@@ -1,7 +1,7 @@
 {{ $tabTotal := .Get "tabTotal" }}
-{{ $tabName := .Scratch.Get "tabName" }}
-{{ $tabContent := .Scratch.Get "tabContent" }}
-{{ $tabID := .Scratch.Get "tabID" }}
+{{ $tabName := .Store.Get "tabName" }}
+{{ $tabContent := .Store.Get "tabContent" }}
+{{ $tabID := .Store.Get "tabID" }}
 
 <div class="tabs-container">
     <div class="tabs" role="tablist">

@@ -19,12 +19,12 @@
       {{ end }}
       <span class="reading-time">
         {{ if gt .ReadingTime 1 }}
-          {{ .Scratch.Set "readingTime" "mins" }}
+          {{ .Store.Set "readingTime" "mins" }}
         {{ else }}
-          {{ .Scratch.Set "readingTime" "min" }}
+          {{ .Store.Set "readingTime" "min" }}
         {{ end }}
 
-        <span>{{ .ReadingTime }} {{ .Scratch.Get "readingTime" }} read</span>
+        <span>{{ .ReadingTime }} {{ .Store.Get "readingTime" }} read</span>
       </span>
     </div>
 

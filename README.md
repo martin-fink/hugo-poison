@@ -169,13 +169,16 @@ tags: ["Hugo"]
 ### KaTeX
 Make your mathematical notations pop.
 
+KaTeX is only loaded on pages that opt in. Add `math: true` to a page's front matter,
+or set `math = true` under `[params]` to enable it site-wide.
+
 For notations that should appear on their own line, use the block quotes `$$ ... $$`
     
 $$ 5 \times 5 = 25 $$
 
 For notations that should appear on the same line, use the inline quotes `$ ... $`
 
-**Note**: *Enabling KaTeX will add external dependencies.*
+**Note**: *Enabling KaTeX loads about 300 KB of JavaScript and CSS, plus fonts, on that page.*
     
 ### Tabs
 Some content is just better viewed in tabs.  Luckily we have a shortcode for that.
